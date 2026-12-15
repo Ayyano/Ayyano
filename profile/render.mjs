@@ -127,7 +127,7 @@ async function stats(theme){
   rows.forEach(([lab,v],i)=>{
     const blocks=Math.max(1,Math.round(Math.log10(v+1)/max*7)); const x=52+i*112;
     for(let b=0;b<blocks;b++) s+=sq(x,300-(b+1)*30,64,t.sq[Math.min(4,1+Math.floor(b/2))],0.2+i*0.15+b*0.09);
-    s+=txt(x+32,282-blocks*30,String(v),22,t.text,0.5+i*0.15,"middle");
+    s+=txt(x+32,268-blocks*30,String(v),20,t.text,0.5+i*0.15,"middle");
     s+=txt(x+32,332,lab,15,t.sub,0.55+i*0.15,"middle");
   });
   return svg(630,360,theme,s);
@@ -160,7 +160,7 @@ async function streak(theme){
     const lvl=d.contributionCount===0?0:Math.min(4,1+Math.floor(d.contributionCount/3));
     s+=sq(x,y,15,t.sq[lvl],0.1+Math.floor(i/7)*0.02);
   });
-  const bx=56+weeks*19+40;
+  const bx=Math.min(56+weeks*19+40,1010);
   s+=txt(bx,130,String(data.totalContributions),44,t.text,0.5);
   s+=txt(bx,162,"total contributions",16,t.sub,0.55);
   s+=txt(bx,220,String(st.current)+" days",30,t.sq[3],0.7);
