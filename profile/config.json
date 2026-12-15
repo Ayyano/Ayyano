@@ -1,0 +1,27 @@
+{
+  "username": "Ayyano",
+  "shortName": "AYAN",
+  "fullName": "Muhammad Ayan Ali",
+  "role": "Machine learning engineer building leakage-aware healthcare AI",
+  "location": "Pakistan",
+  "photo": "profile/photo.png",
+  "about": [
+    {"message": "feat: NeuroPulse — leakage-aware agentic stress monitoring, live app + animated explainer", "date": "today"},
+    {"message": "learn: honest model evaluation, held-out participants, data leakage auditing", "date": "this week"},
+    {"message": "ship: tuned XGBoost + Random Forest soft voting, Advance System F1 0.452", "date": "last month"},
+    {"message": "init: started building AI projects that prove their numbers", "date": "2024"}
+  ],
+  "stack": ["Python","scikit-learn","XGBoost","Pandas","NumPy","Streamlit","Dash","Plotly","Matplotlib","GitHub","Google Colab","ReportLab","Jupyter","Git","VS Code","Linux"],
+  "projects": [
+    {"name":"neuropulse-stress-monitor","link":"https://github.com/Ayyano/neuropulse-stress-monitor","description":"Leakage-aware agentic AI stress monitoring — audited a published paper, engineered tuned XGBoost soft voting + multimodal Advance System, proved it on held-out participants.","language":"Python","tags":["healthcare-ai","data-leakage","xgboost"]},
+    {"name":"NeuroPulse Live App","link":"https://neuropulse-stress-monitorg.streamlit.app","description":"Deployed Streamlit app: patient Q&A, CSV session analysis, leakage-free benchmark audit, 1-page PDF reports.","language":"Python","tags":["streamlit","deployment","audit"]},
+    {"name":"Animated Research Explainer","link":"https://github.com/Ayyano/neuropulse-stress-monitor#-watch-the-explainer","description":"Hand-sketched animated walkthrough in English and Urdu+English — the 97% claim, leakage audit, ablation proof, head-to-head results.","language":"Video","tags":["research","storytelling","urdu"]},
+    {"name":"Reproducible Colab Pipeline","link":"https://github.com/Ayyano/neuropulse-stress-monitor#-notebook--anyone-can-run-it","description":"One notebook reproduces every number: dataset, base system, leakage audit, proposed ensemble, Advance System, both PDF reports.","language":"Jupyter","tags":["colab","reproducibility","reports"]}
+  ],
+  "links": [
+    {"label":"GitHub","url":"https://github.com/Ayyano","icon":"github"},
+    {"label":"LinkedIn","url":"https://www.linkedin.com","icon":"linkedin"},
+    {"label":"Instagram","url":"https://www.instagram.com","icon":"instagram"},
+    {"label":"Email","url":"mailto:hello@example.com","icon":"mail"}
+  ]
+}
