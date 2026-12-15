@@ -135,7 +135,7 @@ async function stats(theme){
 async function languages(theme){
   const t=THEMES[theme]; let s=txt(40,54,"Languages",23,t.text,0.1)+sampleTag(t,590,54);
   const total=Object.values(data.languages).reduce((a,b)=>a+b,0);
-  const entries=Object.entries(data.languages).sort((a,b)=>b[1]-a[1]);
+  const entries=Object.entries(data.languages).sort((a,b)=>b[1]-a[1]).slice(0,7);
   let cell=0;
   entries.forEach(([name,size],ei)=>{
     const n=Math.round(size/total*100);
@@ -166,7 +166,7 @@ async function streak(theme){
   s+=txt(bx,220,String(st.current)+" days",30,t.sq[3],0.7);
   s+=txt(bx,248,"current streak",16,t.sub,0.75);
   s+=txt(bx,300,String(st.best)+" days",30,t.sq[3],0.9);
-  s+=txt(bx,328,"longest streak · ends "+st.bestEnd,16,t.sub,0.95);
+  s+=txt(bx,328,"longest streak",16,t.sub,0.95);
   return svg(1280,370,theme,s);
 }
 async function heading(theme){
@@ -205,7 +205,7 @@ const cards = [
   ["projects-heading", heading, "100%"]
 ];
 let md = "";
-const pic = (name,alt,width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg?v=4"><img alt="${alt}" src="profile/cards/${name}-light.svg?v=4" width="${width}"></picture>`;
+const pic = (name,alt,width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg?v=5"><img alt="${alt}" src="profile/cards/${name}-light.svg?v=5" width="${width}"></picture>`;
 for (const [name,fn,width] of cards){
   for (const theme of ["light","dark"]) await writeFile(new URL(`./cards/${name}-${theme}.svg`, import.meta.url), await fn(theme));
   md += pic(name, name+" card", width) + "\n";
