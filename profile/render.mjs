@@ -125,7 +125,7 @@ async function stats(theme){
   const rows=[["Commits",data.commits],["PRs",data.prs],["Issues",data.issues],["Stars",data.stars],["Repos",data.repos]];
   const max=Math.log10(Math.max(...rows.map(r=>r[1]))+1);
   rows.forEach(([lab,v],i)=>{
-    const blocks=Math.max(1,Math.round(Math.log10(v+1)/max*7)); const x=52+i*112;
+    const blocks=Math.max(1,Math.round(Math.log10(v+1)/max*6)); const x=52+i*112;
     for(let b=0;b<blocks;b++) s+=sq(x,300-(b+1)*30,64,t.sq[Math.min(4,1+Math.floor(b/2))],0.2+i*0.15+b*0.09);
     s+=txt(x+32,268-blocks*30,String(v),20,t.text,0.5+i*0.15,"middle");
     s+=txt(x+32,332,lab,15,t.sub,0.55+i*0.15,"middle");
@@ -140,8 +140,8 @@ async function languages(theme){
   entries.forEach(([name,size],ei)=>{
     const n=Math.round(size/total*100);
     for(let i=0;i<n && cell<100;i++,cell++) s+=sq(44+(cell%10)*30,86+Math.floor(cell/10)*26,24,t.sq[Math.max(1,4-ei)],0.15+cell*0.02);
-    s+=txt(380,116+ei*42,`${name} ${Math.round(size/total*100)}%`,17,t.text,0.4+ei*0.15);
-    s+=sq(348,100+ei*42,18,t.sq[Math.max(1,4-ei)],0.35+ei*0.15);
+    s+=txt(380,112+ei*36,`${name} ${Math.round(size/total*100)}%`,17,t.text,0.4+ei*0.15);
+    s+=sq(348,96+ei*36,18,t.sq[Math.max(1,4-ei)],0.35+ei*0.15);
   });
   return svg(630,360,theme,s);
 }
@@ -167,7 +167,7 @@ async function streak(theme){
   s+=txt(bx,248,"current streak",16,t.sub,0.75);
   s+=txt(bx,300,String(st.best)+" days",30,t.sq[3],0.9);
   s+=txt(bx,328,"longest streak · ends "+st.bestEnd,16,t.sub,0.95);
-  return svg(1280,300,theme,s);
+  return svg(1280,370,theme,s);
 }
 async function heading(theme){
   const t=THEMES[theme];
