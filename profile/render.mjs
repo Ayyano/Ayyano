@@ -126,7 +126,7 @@ async function stats(theme){
   const max=Math.log10(Math.max(...rows.map(r=>r[1]))+1);
   rows.forEach(([lab,v],i)=>{
     const blocks=Math.max(1,Math.round(Math.log10(v+1)/max*6)); const x=52+i*112;
-    for(let b=0;b<blocks;b++) s+=sq(x,300-(b+1)*30,64,t.sq[Math.min(4,1+Math.floor(b/2))],0.2+i*0.15+b*0.09);
+    for(let b=0;b<blocks;b++) s+=sq(x+8,300-(b+1)*30,48,t.sq[Math.min(4,1+Math.floor(b/2))],0.2+i*0.15+b*0.09);
     s+=txt(x+32,268-blocks*30,String(v),20,t.text,0.5+i*0.15,"middle");
     s+=txt(x+32,332,lab,15,t.sub,0.55+i*0.15,"middle");
   });
@@ -205,7 +205,7 @@ const cards = [
   ["projects-heading", heading, "100%"]
 ];
 let md = "";
-const pic = (name,alt,width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg"><img alt="${alt}" src="profile/cards/${name}-light.svg" width="${width}"></picture>`;
+const pic = (name,alt,width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg?v=4"><img alt="${alt}" src="profile/cards/${name}-light.svg?v=4" width="${width}"></picture>`;
 for (const [name,fn,width] of cards){
   for (const theme of ["light","dark"]) await writeFile(new URL(`./cards/${name}-${theme}.svg`, import.meta.url), await fn(theme));
   md += pic(name, name+" card", width) + "\n";
