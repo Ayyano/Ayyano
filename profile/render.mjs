@@ -205,7 +205,7 @@ const cards = [
   ["projects-heading", heading, "100%"]
 ];
 let md = "";
-const pic = (name,alt,width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg?v=5"><img alt="${alt}" src="profile/cards/${name}-light.svg?v=5" width="${width}"></picture>`;
+const pic = (name,alt,width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg?v=6"><img alt="${alt}" src="profile/cards/${name}-light.svg?v=6" width="${width}"></picture>`;
 for (const [name,fn,width] of cards){
   for (const theme of ["light","dark"]) await writeFile(new URL(`./cards/${name}-${theme}.svg`, import.meta.url), await fn(theme));
   md += pic(name, name+" card", width) + "\n";
