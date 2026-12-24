@@ -83,13 +83,13 @@ function hero(theme) {
   // decorative squares top-right / bottom-left
   [[1150, 36, t.sage], [1196, 36, t.orange], [1150, 82, t.purple]]
     .forEach(([x, y, c], i) => s += sq(x, y, 34, c, 0.3 + i * 0.12));
-  s += pill(56, 48, 372, "MACHINE LEARNING · HEALTHCARE AI", t, t.panel2, t.brown, 0.1, 14);
+  s += pill(56, 48, 420, "AI · FULL-STACK · PAKISTAN", t, t.panel2, t.brown, 0.1, 14);
   s += txt(56, 168, "Muhammad", 76, t.ink, 0.25, "start", 800);
   s += txt(56, 248, "Ayan Ali", 76, t.purple, 0.4, "start", 800);
   s += `<rect class="rise" style="animation-delay:.55s" x="58" y="268" width="180" height="8" rx="4" fill="${t.orange}"/>`;
-  s += txt(56, 318, "Machine learning engineer building", 24, t.brown, 0.65, "start", 600);
-  s += txt(56, 352, "leakage-aware healthcare AI.", 24, t.brown, 0.75, "start", 600);
-  s += txt(56, 392, "Pakistan   ·   @Ayyano", 18, t.muted, 0.85, "start", 600);
+  s += txt(56, 318, "AI + full-stack builder — healthcare AI,", 24, t.brown, 0.65, "start", 600);
+  s += txt(56, 352, "khata tools & web products.", 24, t.brown, 0.75, "start", 600);
+  s += txt(56, 392, "Pakistan   ·   @Ayyano   ·   37 public repos", 18, t.muted, 0.85, "start", 600);
   s += pill(56, 416, 248, "View NeuroPulse  →", t, t.orange, t.onAccent, 0.95, 17);
   s += `<g class="rise" style="animation-delay:1.05s"><rect x="320" y="416" width="196" height="38" rx="19" fill="none" stroke="${t.sage}" stroke-width="2.5"/><text x="418" y="441" font-size="17" font-weight="700" fill="${t.ink}" text-anchor="middle">Live App  ↗</text></g>`;
   // browser-window mockup (right)
@@ -122,13 +122,13 @@ function hero(theme) {
 function about(theme) {
   const t = THEMES[theme]; let s = "";
   s += eyebrow(t, 56, 62, "01 · ABOUT");
-  s += txt(56, 116, "I audit AI before I ship it.", 38, t.ink, 0.2, "start", 800);
+  s += txt(56, 116, "From khata apps to healthcare AI.", 36, t.ink, 0.2, "start", 800);
   const lines = [
-    "My teacher gave us a published agentic-AI stress-monitoring",
-    "paper (Iqbal, Curry & Ullah, 2026). I executed it, audited it",
-    "for data leakage, and extended it — tuned XGBoost + Random",
-    "Forest soft voting, then a multimodal Advance System proved",
-    "on participants the model had never seen."
+    "37 public repos: HTML/CSS beginnings, khata & budgeting",
+    "tools for Pakistani shops, TypeScript web apps, WhatsApp",
+    "automation — and now leakage-aware healthcare AI. My",
+    "teacher gave us a published stress-monitoring paper; I",
+    "audited it for leakage and proved the extension honestly."
   ];
   lines.forEach((l, i) => s += txt(56, 162 + i * 32, l, 20, t.brown, 0.3 + i * 0.1, "start", 500));
   // honest numbers strip — regimes kept separate
@@ -166,6 +166,7 @@ function about(theme) {
 function heading(theme) {
   const t = THEMES[theme]; let s = eyebrow(t, 56, 56, "02 · SELECTED WORK");
   s += txt(56, 104, "Proof, not claims.", 36, t.ink, 0.2, "start", 800);
+  s += txt(360, 104, "Healthcare AI · Finance & Khata · Web & Automation", 17, t.muted, 0.3, "start", 600);
   [t.sage, t.orange, t.purple].forEach((c, i) => s += sq(1130 + i * 40, 62, 28, c, 0.3 + i * 0.12));
   return svg(1280, 132, theme, s);
 }
@@ -173,6 +174,7 @@ function project(p, theme, idx) {
   const t = THEMES[theme]; let s = "";
   s += `<rect x="0" y="0" width="630" height="10" fill="${[t.sage, t.orange, t.purple, t.brown][idx % 4]}"/>`;
   s += txt(40, 66, `0${idx + 1}`, 16, t.orange, 0.15, "start", 800, true);
+  if (p.category) s += txt(84, 66, p.category, 13, t.brown, 0.18, "start", 700, true, 2);
   s += txt(590, 66, "↗", 26, t.muted, 0.2, "end", 700);
   const name = p.name.length > 30 ? p.name.slice(0, 30) + "…" : p.name;
   s += txt(40, 106, name, 27, t.purple, 0.25, "start", 800);
@@ -282,12 +284,12 @@ function footer(theme) {
 
 // ---------- write cards + README ----------
 await mkdir(new URL("./cards", import.meta.url), { recursive: true });
-const V = 9;
+const V = 10;
 const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg?v=${V}"><img alt="${alt}" src="profile/cards/${name}-light.svg?v=${V}" width="${width}"></picture>`;
 let md = "";
 const full = [["nav", nav, "AYAN. — navigation: Home, About, Work, Stack, Stats, GitHub"],
-              ["header", hero, "Muhammad Ayan Ali — machine learning engineer building leakage-aware healthcare AI, Pakistan. NeuroPulse Advance System: 64.07% held-out accuracy, F1 0.438, ROC-AUC 0.630 (leakage-free)."],
-              ["about", about, "About: audited a published stress-monitoring paper for data leakage and extended it. Honest numbers kept separate: 92.10% personalised, 74.19% paper-style, 64.07% leakage-free held-out."],
+              ["header", hero, "Muhammad Ayan Ali — AI + full-stack builder from Pakistan, 37 public repos: healthcare AI, khata/finance tools, web apps and automation. NeuroPulse Advance System: 64.07% held-out accuracy, F1 0.438, ROC-AUC 0.630 (leakage-free)."],
+              ["about", about, "About: from khata apps to healthcare AI — 37 public repos across finance tools, TypeScript web apps, WhatsApp automation and leakage-aware research. Honest numbers kept separate: 92.10% personalised, 74.19% paper-style, 64.07% leakage-free held-out."],
               ["projects-heading", heading, "Selected work — proof, not claims"]];
 for (const [name, fn, alt] of full) {
   for (const theme of ["light", "dark"]) await writeFile(new URL(`./cards/${name}-${theme}.svg`, import.meta.url), fn(theme));

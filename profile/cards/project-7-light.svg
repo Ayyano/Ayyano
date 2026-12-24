@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="292" viewBox="0 0 630 292" role="img">
+<style>
+text{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
+.mono{font-family:'JetBrains Mono',Consolas,'Courier New',monospace}
+@keyframes rise{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.5)}100%{opacity:1;transform:scale(1)}}
+@keyframes draw{0%{stroke-dashoffset:900;opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.rise{animation:rise .9s ease-out 1 both}
+.pop{transform-origin:center;transform-box:fill-box;animation:pop .7s ease-out 1 both}
+.wave{stroke-dasharray:900;animation:draw 2.4s ease-out 1 both}
+.floaty{animation:floaty 5s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}}
+</style>
+<rect width="630" height="292" rx="20" fill="#FFF8EC" stroke="#E9DCC4" stroke-width="2"/>
+<rect x="0" y="0" width="630" height="10" fill="#5A3E2B"/><text class="rise mono" style="animation-delay:0.15s" x="40" y="66" font-size="16" font-weight="800" fill="#D5851F" text-anchor="start">08</text><text class="rise mono" style="animation-delay:0.18s" x="84" y="66" font-size="13" font-weight="700" fill="#5A3E2B" text-anchor="start" letter-spacing="2">WEB · AUTOMATION</text><text class="rise" style="animation-delay:0.2s" x="590" y="66" font-size="26" font-weight="700" fill="#7A5C44" text-anchor="end">↗</text><text class="rise" style="animation-delay:0.25s" x="40" y="106" font-size="27" font-weight="800" fill="#3B0A6B" text-anchor="start">persnal-portfolio</text><text class="rise" style="animation-delay:0.35s" x="40" y="144" font-size="16.5" font-weight="500" fill="#5A3E2B" text-anchor="start">Interactive 3D portfolio — React, Three.js and GSAP</text><text class="rise" style="animation-delay:0.4s" x="40" y="170" font-size="16.5" font-weight="500" fill="#5A3E2B" text-anchor="start">animations, fully responsive.</text><circle class="pop" cx="50" cy="248" r="9" fill="#87A96B"/><text class="rise" style="animation-delay:0.55s" x="70" y="255" font-size="16" font-weight="600" fill="#7A5C44" text-anchor="start">TypeScript</text><g class="rise" style="animation-delay:0.6s"><rect x="196" y="230" width="81.5" height="36" rx="18" fill="#F7ECD7"/><text x="236.75" y="253" font-size="14" font-weight="700" fill="#5A3E2B" text-anchor="middle">react</text></g><g class="rise" style="animation-delay:0.72s"><rect x="291.5" y="230" width="110" height="36" rx="18" fill="#F7ECD7"/><text x="346.5" y="253" font-size="14" font-weight="700" fill="#5A3E2B" text-anchor="middle">three.js</text></g><g class="rise" style="animation-delay:0.84s"><rect x="415.5" y="230" width="72" height="36" rx="18" fill="#F7ECD7"/><text x="451.5" y="253" font-size="14" font-weight="700" fill="#5A3E2B" text-anchor="middle">gsap</text></g></svg>

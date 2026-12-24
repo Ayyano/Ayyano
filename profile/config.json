@@ -2,7 +2,7 @@
   "username": "Ayyano",
   "shortName": "AYAN",
   "fullName": "Muhammad Ayan Ali",
-  "role": "Machine learning engineer building leakage-aware healthcare AI",
+  "role": "AI + full-stack builder — leakage-aware healthcare AI, khata/finance tools and web products for Pakistani businesses",
   "location": "Pakistan",
   "photo": "profile/photo.png",
   "about": [
@@ -11,41 +11,42 @@
       "date": "today"
     },
     {
-      "message": "learn: honest evaluation + leakage auditing",
-      "date": "this week"
+      "message": "ship: khata series v1–v3 + Easy Khata for local shops",
+      "date": "2025"
     },
     {
-      "message": "ship: XGBoost + RF soft voting · F1 0.438",
-      "date": "last month"
+      "message": "build: WhatsApp e-commerce bot + TypeScript web apps",
+      "date": "2025"
     },
     {
-      "message": "init: building AI that proves its numbers",
+      "message": "init: started with HTML/CSS, now AI that proves numbers",
       "date": "2024"
     }
   ],
   "stack": [
+    "TypeScript",
+    "JavaScript",
     "Python",
-    "scikit-learn",
-    "XGBoost",
-    "Pandas",
-    "NumPy",
-    "Streamlit",
-    "Dash",
-    "Plotly",
-    "Matplotlib",
-    "GitHub",
-    "Google Colab",
-    "ReportLab",
     "Jupyter",
+    "React",
+    "Three.js",
+    "Supabase",
+    "Streamlit",
+    "XGBoost",
+    "scikit-learn",
+    "Kotlin",
+    "EJS",
+    "HTML/CSS",
     "Git",
-    "VS Code",
+    "GitHub",
     "Linux"
   ],
   "projects": [
     {
       "name": "neuropulse-stress-monitor",
+      "category": "HEALTHCARE AI",
       "link": "https://github.com/Ayyano/neuropulse-stress-monitor",
-      "description": "Leakage-aware agentic AI stress monitoring — audited a published paper, engineered tuned XGBoost soft voting + multimodal Advance System, proved it on held-out participants.",
+      "description": "Flagship: audited a published paper for data leakage, tuned XGBoost + RF soft voting, multimodal Advance System proved on held-out participants.",
       "language": "Python",
       "tags": [
         "healthcare-ai",
@@ -54,36 +55,85 @@
       ]
     },
     {
-      "name": "NeuroPulse Live App",
-      "link": "https://neuropulse-stress-monitorg.streamlit.app",
-      "description": "Deployed Streamlit app: patient Q&A, CSV session analysis, leakage-free benchmark audit, 1-page PDF reports.",
-      "language": "Python",
+      "name": "Stress-Predict-Dataset-by-Ayano",
+      "category": "HEALTHCARE AI",
+      "link": "https://github.com/Ayyano/Stress-Predict-Dataset-by-Ayano",
+      "description": "Wearable stress-predict dataset work in Jupyter — the data side of my stress-monitoring research.",
+      "language": "Jupyter Notebook",
       "tags": [
-        "streamlit",
-        "deployment",
-        "audit"
+        "dataset",
+        "wearables",
+        "research"
       ]
     },
     {
-      "name": "Animated Research Explainer",
-      "link": "https://github.com/Ayyano/neuropulse-stress-monitor#-watch-the-explainer",
-      "description": "Hand-sketched animated walkthrough in English and Urdu+English — the 97% claim, leakage audit, ablation proof, head-to-head results.",
-      "language": "Video",
+      "name": "ultra-lux-khata-99",
+      "category": "FINANCE · KHATA",
+      "link": "https://github.com/Ayyano/ultra-lux-khata-99",
+      "description": "Digital khata (shop ledger) app — version 3 of my Ultra Lux Khata series for local businesses.",
+      "language": "TypeScript",
       "tags": [
-        "research",
-        "storytelling",
-        "urdu"
+        "khata",
+        "ledger",
+        "shops"
       ]
     },
     {
-      "name": "Reproducible Colab Pipeline",
-      "link": "https://github.com/Ayyano/neuropulse-stress-monitor#-notebook--anyone-can-run-it",
-      "description": "One notebook reproduces every number: dataset, base system, leakage audit, proposed ensemble, Advance System, both PDF reports.",
-      "language": "Jupyter",
+      "name": "easy-khata-digital-pakistan-80",
+      "category": "FINANCE · KHATA",
+      "link": "https://github.com/Ayyano/easy-khata-digital-pakistan-80",
+      "description": "Easy Khata — a digital ledger built for Pakistani shops, in TypeScript.",
+      "language": "TypeScript",
       "tags": [
-        "colab",
-        "reproducibility",
-        "reports"
+        "khata",
+        "pakistan",
+        "fintech"
+      ]
+    },
+    {
+      "name": "spendsage",
+      "category": "FINANCE · KHATA",
+      "link": "https://github.com/Ayyano/spendsage",
+      "description": "SpendSage — budgeting management app for tracking everyday spending.",
+      "language": "Web app",
+      "tags": [
+        "budgeting",
+        "finance"
+      ]
+    },
+    {
+      "name": "wpagent",
+      "category": "WEB · AUTOMATION",
+      "link": "https://github.com/Ayyano/wpagent",
+      "description": "WhatsApp e-commerce bot admin panel — products, orders, customers and auto-reply flows, Supabase backend.",
+      "language": "JavaScript",
+      "tags": [
+        "whatsapp",
+        "e-commerce",
+        "supabase"
+      ]
+    },
+    {
+      "name": "ayinchat-creative-converse",
+      "category": "WEB · AUTOMATION",
+      "link": "https://github.com/Ayyano/ayinchat-creative-converse",
+      "description": "AyinChat — a creative AI chat experience built as a TypeScript web app.",
+      "language": "TypeScript",
+      "tags": [
+        "ai-chat",
+        "web-app"
+      ]
+    },
+    {
+      "name": "persnal-portfolio",
+      "category": "WEB · AUTOMATION",
+      "link": "https://github.com/Ayyano/persnal-portfolio",
+      "description": "Interactive 3D portfolio — React, Three.js and GSAP animations, fully responsive.",
+      "language": "TypeScript",
+      "tags": [
+        "react",
+        "three.js",
+        "gsap"
       ]
     }
   ],
