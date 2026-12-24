@@ -7,19 +7,19 @@
   "photo": "profile/photo.png",
   "about": [
     {
-      "message": "feat: NeuroPulse \u2014 leakage-aware stress monitoring, live app",
+      "message": "feat: NeuroPulse — leakage-aware stress monitoring, live",
       "date": "today"
     },
     {
-      "message": "learn: honest model evaluation, held-out participants, data leakage auditing",
+      "message": "learn: honest evaluation + leakage auditing",
       "date": "this week"
     },
     {
-      "message": "ship: tuned XGBoost + Random Forest soft voting, Advance System F1 0.452",
+      "message": "ship: XGBoost + RF soft voting · F1 0.438",
       "date": "last month"
     },
     {
-      "message": "init: started building AI projects that prove their numbers",
+      "message": "init: building AI that proves its numbers",
       "date": "2024"
     }
   ],
@@ -45,7 +45,7 @@
     {
       "name": "neuropulse-stress-monitor",
       "link": "https://github.com/Ayyano/neuropulse-stress-monitor",
-      "description": "Leakage-aware agentic AI stress monitoring \u2014 audited a published paper, engineered tuned XGBoost soft voting + multimodal Advance System, proved it on held-out participants.",
+      "description": "Leakage-aware agentic AI stress monitoring — audited a published paper, engineered tuned XGBoost soft voting + multimodal Advance System, proved it on held-out participants.",
       "language": "Python",
       "tags": [
         "healthcare-ai",
@@ -67,7 +67,7 @@
     {
       "name": "Animated Research Explainer",
       "link": "https://github.com/Ayyano/neuropulse-stress-monitor#-watch-the-explainer",
-      "description": "Hand-sketched animated walkthrough in English and Urdu+English \u2014 the 97% claim, leakage audit, ablation proof, head-to-head results.",
+      "description": "Hand-sketched animated walkthrough in English and Urdu+English — the 97% claim, leakage audit, ablation proof, head-to-head results.",
       "language": "Video",
       "tags": [
         "research",
@@ -89,24 +89,19 @@
   ],
   "links": [
     {
-      "label": "GitHub",
-      "url": "https://github.com/Ayyano",
+      "label": "NeuroPulse Repo",
+      "url": "https://github.com/Ayyano/neuropulse-stress-monitor",
       "icon": "github"
     },
     {
-      "label": "LinkedIn",
-      "url": "https://www.linkedin.com",
-      "icon": "linkedin"
+      "label": "Live App",
+      "url": "https://neuropulse-stress-monitorg.streamlit.app",
+      "icon": "streamlit"
     },
     {
-      "label": "Instagram",
-      "url": "https://www.instagram.com",
-      "icon": "instagram"
-    },
-    {
-      "label": "Email",
-      "url": "mailto:hello@example.com",
-      "icon": "mail"
+      "label": "GitHub",
+      "url": "https://github.com/Ayyano",
+      "icon": "github"
     }
   ]
 }
