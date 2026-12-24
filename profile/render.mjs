@@ -176,12 +176,13 @@ function project(p, theme, idx) {
   s += txt(40, 66, `0${idx + 1}`, 16, t.orange, 0.15, "start", 800, true);
   if (p.category) s += txt(84, 66, p.category, 13, t.brown, 0.18, "start", 700, true, 2);
   s += txt(590, 66, "↗", 26, t.muted, 0.2, "end", 700);
-  const name = p.name.length > 30 ? p.name.slice(0, 30) + "…" : p.name;
-  s += txt(40, 106, name, 27, t.purple, 0.25, "start", 800);
+  const name = p.name.length > 34 ? p.name.slice(0, 34) + "…" : p.name;
+  const nameSize = name.length > 28 ? 22 : name.length > 24 ? 24 : 27;
+  s += txt(40, 106, name, nameSize, t.purple, 0.25, "start", 800);
   const words = p.description.split(" "); let line = "", y = 144;
   for (const w of words) { if ((line + " " + w).length > 54) { s += txt(40, y, line, 16.5, t.brown, 0.35, "start", 500); y += 26; line = w; if (y > 222) break; } else line = (line + " " + w).trim(); }
   if (line && y <= 222) s += txt(40, y, line, 16.5, t.brown, 0.4, "start", 500);
-  s += `<circle class="pop" cx="50" cy="248" r="9" fill="${t.sage}"/>` + txt(70, 255, p.language, 16, t.muted, 0.55, "start", 600);
+  s += `<circle class="pop" cx="50" cy="248" r="9" fill="${t.sage}"/>` + txt(70, 255, p.language === "Jupyter Notebook" ? "Jupyter" : p.language, 16, t.muted, 0.55, "start", 600);
   let tx = 196;
   p.tags.slice(0, 3).forEach((tag, i) => {
     const w = tag.length * 9.5 + 34;
@@ -227,7 +228,7 @@ function languages(theme) {
   entries.forEach(([name, size], i) => {
     const pct = Math.round(size / total * 100); const y = 96 + i * 42;
     s += sq(44, y - 16, 18, t.sq[Math.max(1, 4 - i)], 0.25 + i * 0.1);
-    s += txt(76, y, name, 17, t.ink, 0.3 + i * 0.1, "start", 600);
+    s += txt(76, y, name === "Jupyter Notebook" ? "Jupyter" : name, 17, t.ink, 0.3 + i * 0.1, "start", 600);
     s += `<rect class="rise" style="animation-delay:${0.35 + i * 0.1}s" x="300" y="${y - 15}" width="220" height="16" rx="8" fill="${t.panel2}"/>`;
     s += `<rect class="rise" style="animation-delay:${0.4 + i * 0.1}s" x="300" y="${y - 15}" width="${Math.max(10, pct * 2.2)}" height="16" rx="8" fill="${t.sq[Math.max(1, 4 - i)]}"/>`;
     s += txt(590, y, pct + "%", 16, t.brown, 0.45 + i * 0.1, "end", 800);
@@ -284,7 +285,7 @@ function footer(theme) {
 
 // ---------- write cards + README ----------
 await mkdir(new URL("./cards", import.meta.url), { recursive: true });
-const V = 11;
+const V = 12;
 const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg?v=${V}"><img alt="${alt}" src="profile/cards/${name}-light.svg?v=${V}" width="${width}"></picture>`;
 let md = "";
 const full = [["nav", nav, "AYAN. — navigation: Home, About, Work, Stack, Stats, GitHub"],

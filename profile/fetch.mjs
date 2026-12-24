@@ -75,25 +75,33 @@ for (const repo of user.repositories.nodes) {
 // GraphQL repositories(ownerAffiliations: OWNER).totalCount under the Action
 // GITHUB_TOKEN only counts repos visible to that token (23), not the user's
 // real public repo count (37). The REST user endpoint's public_repos field
-// reports the true public count, so prefer it when available.
+// reports the true public count, so prefer it when available. Call it
+// WITHOUT Authorization: the Actions GITHUB_TOKEN is rejected on /users,
+// while the unauthenticated public endpoint returns public_repos fine.
 let repos = user.repositories.totalCount;
+let reposSource = "GraphQL totalCount (fallback)";
 try {
   const rest = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, {
     headers: {
-      Authorization: `Bearer ${token}`,
       Accept: "application/vnd.github+json",
       "User-Agent": "ayyano-profile-cards"
     }
   });
   if (rest.ok) {
     const profile = await rest.json();
-    if (Number.isFinite(profile.public_repos)) repos = profile.public_repos;
+    if (Number.isFinite(profile.public_repos)) {
+      repos = profile.public_repos;
+      reposSource = "REST public_repos (unauthenticated)";
+    } else {
+      console.log("REST public_repos missing/non-numeric; keeping GraphQL count.");
+    }
   } else {
     console.log(`REST public_repos lookup failed (${rest.status}); keeping GraphQL count ${repos}.`);
   }
 } catch (err) {
   console.log(`REST public_repos lookup error (${err.message}); keeping GraphQL count ${repos}.`);
 }
+console.log(`Repos count ${repos} from ${reposSource}.`);
 
 const days = contrib.contributionCalendar.weeks.flatMap(w => w.contributionDays);
 const data = {
