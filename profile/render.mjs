@@ -284,7 +284,7 @@ function footer(theme) {
 
 // ---------- write cards + README ----------
 await mkdir(new URL("./cards", import.meta.url), { recursive: true });
-const V = 10;
+const V = 11;
 const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg?v=${V}"><img alt="${alt}" src="profile/cards/${name}-light.svg?v=${V}" width="${width}"></picture>`;
 let md = "";
 const full = [["nav", nav, "AYAN. — navigation: Home, About, Work, Stack, Stats, GitHub"],

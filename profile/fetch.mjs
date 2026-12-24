@@ -1,22 +1,113 @@
+// Fetches real GitHub stats for the profile cards into profile/data/github.json.
+// Runs in the daily GitHub Action with GITHUB_TOKEN. Without a token it exits
+// quietly (render.mjs then uses clearly-labelled sample data).
 import { readFile, writeFile, mkdir } from "node:fs/promises";
+
+const token = process.env.GITHUB_TOKEN;
+if (!token) {
+  console.log("No GITHUB_TOKEN — skipping fetch.");
+  process.exit(0);
+}
+
 const cfg = JSON.parse(await readFile(new URL("./config.json", import.meta.url), "utf8"));
-if (!process.env.GITHUB_TOKEN) { console.log("No GITHUB_TOKEN set — skipping fetch, sample data will be used."); process.exit(0); }
-const now=new Date(), from=new Date(now.getTime()-364*864e5);
-const query = `query($login:String!){user(login:$login){followers{totalCount} repositories(first:100,ownerAffiliations:OWNER){totalCount nodes{stargazerCount languages(first:10){edges{size node{name color}}}}} contributionsCollection(from:"FROM",to:"TO"){totalCommitContributions totalPullRequestContributions totalIssueContributions contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}`;
-const q2=query.replace("FROM",from.toISOString()).replace("TO",now.toISOString());
-const res = await fetch("https://api.github.com/graphql", { method:"POST", headers:{Authorization:`Bearer ${process.env.GITHUB_TOKEN}`,"Content-Type":"application/json"}, body: JSON.stringify({query:q2, variables:{login:cfg.username}}) });
-if (!res.ok) { console.log(`GitHub API ${res.status} — skipping fetch.`); process.exit(0); }
-const { data } = await res.json(); const u = data.user;
-const langs = {}; let stars = 0;
-for (const r of u.repositories.nodes) { stars += r.stargazerCount; for (const e of r.languages.edges) langs[e.node.name] = (langs[e.node.name]||0) + e.size; }
-const days = u.contributionsCollection.contributionCalendar.weeks.flatMap(w=>w.contributionDays);
-await mkdir(new URL("./data", import.meta.url), {recursive:true});
-await writeFile(new URL("./data/github.json", import.meta.url), JSON.stringify({
-  commits: u.contributionsCollection.totalCommitContributions,
-  prs: u.contributionsCollection.totalPullRequestContributions,
-  issues: u.contributionsCollection.totalIssueContributions,
-  stars, repos: u.repositories.totalCount, followers: u.followers.totalCount,
-  languages: langs, days,
-  totalContributions: u.contributionsCollection.contributionCalendar.totalContributions
-}, null, 2));
-console.log("Saved profile/data/github.json");
+const username = cfg.username;
+
+const to = new Date();
+const from = new Date(to.getTime() - 364 * 864e5);
+const query = `
+  query($login: String!, $from: DateTime!, $to: DateTime!) {
+    user(login: $login) {
+      followers { totalCount }
+      repositories(first: 100, ownerAffiliations: OWNER) {
+        totalCount
+        nodes {
+          stargazerCount
+          languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+            edges { size node { name } }
+          }
+        }
+      }
+      contributionsCollection(from: $from, to: $to) {
+        totalCommitContributions
+        totalPullRequestContributions
+        totalIssueContributions
+        contributionCalendar {
+          totalContributions
+          weeks { contributionDays { date contributionCount } }
+        }
+      }
+    }
+  }`;
+
+const res = await fetch("https://api.github.com/graphql", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${token}`,
+    "Content-Type": "application/json",
+    "User-Agent": "ayyano-profile-cards"
+  },
+  body: JSON.stringify({
+    query,
+    variables: { login: username, from: from.toISOString(), to: to.toISOString() }
+  })
+});
+if (!res.ok) {
+  console.error(`GitHub GraphQL failed: ${res.status} ${await res.text()}`);
+  process.exit(1);
+}
+const json = await res.json();
+if (json.errors?.length) {
+  console.error("GitHub GraphQL errors:", JSON.stringify(json.errors));
+  process.exit(1);
+}
+const user = json.data.user;
+const contrib = user.contributionsCollection;
+
+const languages = {};
+let stars = 0;
+for (const repo of user.repositories.nodes) {
+  stars += repo.stargazerCount;
+  for (const edge of repo.languages?.edges ?? []) {
+    languages[edge.node.name] = (languages[edge.node.name] ?? 0) + edge.size;
+  }
+}
+
+// GraphQL repositories(ownerAffiliations: OWNER).totalCount under the Action
+// GITHUB_TOKEN only counts repos visible to that token (23), not the user's
+// real public repo count (37). The REST user endpoint's public_repos field
+// reports the true public count, so prefer it when available.
+let repos = user.repositories.totalCount;
+try {
+  const rest = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+      "User-Agent": "ayyano-profile-cards"
+    }
+  });
+  if (rest.ok) {
+    const profile = await rest.json();
+    if (Number.isFinite(profile.public_repos)) repos = profile.public_repos;
+  } else {
+    console.log(`REST public_repos lookup failed (${rest.status}); keeping GraphQL count ${repos}.`);
+  }
+} catch (err) {
+  console.log(`REST public_repos lookup error (${err.message}); keeping GraphQL count ${repos}.`);
+}
+
+const days = contrib.contributionCalendar.weeks.flatMap(w => w.contributionDays);
+const data = {
+  commits: contrib.totalCommitContributions,
+  prs: contrib.totalPullRequestContributions,
+  issues: contrib.totalIssueContributions,
+  stars,
+  repos,
+  followers: user.followers.totalCount,
+  languages,
+  days,
+  totalContributions: contrib.contributionCalendar.totalContributions
+};
+
+await mkdir(new URL("./data/", import.meta.url), { recursive: true });
+await writeFile(new URL("./data/github.json", import.meta.url), JSON.stringify(data, null, 2) + "\n");
+console.log(`Wrote profile/data/github.json — repos=${repos}, commits=${data.commits}, contributions=${data.totalContributions}`);
