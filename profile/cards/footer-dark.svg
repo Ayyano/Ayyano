@@ -2,13 +2,13 @@
 <style>
 text{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
 .mono{font-family:'JetBrains Mono',Consolas,'Courier New',monospace}
-@keyframes rise{0%{opacity:0;transform:translateY(16px)}7%{opacity:1;transform:none}90%{opacity:1}97%,100%{opacity:0}}
-@keyframes pop{0%{opacity:0;transform:scale(.5)}7%{opacity:1;transform:scale(1)}90%{opacity:1}97%,100%{opacity:0}}
-@keyframes draw{0%{stroke-dashoffset:900}35%{stroke-dashoffset:0}90%{stroke-dashoffset:0;opacity:1}97%,100%{opacity:0}}
+@keyframes rise{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.5)}100%{opacity:1;transform:scale(1)}}
+@keyframes draw{0%{stroke-dashoffset:900;opacity:1}100%{stroke-dashoffset:0;opacity:1}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.rise{animation:rise 12s ease-in-out infinite}
-.pop{transform-origin:center;transform-box:fill-box;animation:pop 12s ease-in-out infinite}
-.wave{stroke-dasharray:900;animation:draw 12s ease-in-out infinite}
+.rise{animation:rise .9s ease-out 1 both}
+.pop{transform-origin:center;transform-box:fill-box;animation:pop .7s ease-out 1 both}
+.wave{stroke-dasharray:900;animation:draw 2.4s ease-out 1 both}
 .floaty{animation:floaty 5s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}}
 </style>
