@@ -146,9 +146,13 @@ async function languages(theme){
   return svg(630,360,theme,s);
 }
 function streaks(days){
-  let best=0,cur=0,bestEnd="",curStart="";
-  days.forEach((d,i)=>{ if(d.contributionCount>0){cur++; if(cur>best){best=cur;bestEnd=d.date;}} else cur=0; });
-  let current=0; for(let i=days.length-1;i>=0;i--){ if(days[i].contributionCount>0) current++; else break; }
+  const today=new Date().toISOString().slice(0,10);
+  const past=days.filter(d=>d.date<=today);
+  let best=0,cur=0,bestEnd="";
+  past.forEach(d=>{ if(d.contributionCount>0){cur++; if(cur>best){best=cur;bestEnd=d.date;}} else cur=0; });
+  let i=past.length-1;
+  if(i>=0 && past[i].contributionCount===0) i--; // today not over yet: streak can still continue
+  let current=0; for(;i>=0;i--){ if(past[i].contributionCount>0) current++; else break; }
   return {best,bestEnd,current};
 }
 async function streak(theme){
@@ -156,11 +160,11 @@ async function streak(theme){
   let s=txt(56,56,"Contribution streak",24,t.text,0.1)+sampleTag(t,1224,56);
   const weeks=Math.ceil(data.days.length/7);
   data.days.forEach((d,i)=>{
-    const x=56+Math.floor(i/7)*19, y=92+(i%7)*19;
+    const x=56+Math.floor(i/7)*17, y=92+(i%7)*19;
     const lvl=d.contributionCount===0?0:Math.min(4,1+Math.floor(d.contributionCount/3));
-    s+=sq(x,y,15,t.sq[lvl],0.1+Math.floor(i/7)*0.02);
+    s+=sq(x,y,13,t.sq[lvl],0.1+Math.floor(i/7)*0.02);
   });
-  const bx=Math.min(56+weeks*19+40,1010);
+  const bx=1010;
   s+=txt(bx,130,String(data.totalContributions),44,t.text,0.5);
   s+=txt(bx,162,"total contributions",16,t.sub,0.55);
   s+=txt(bx,220,String(st.current)+" days",30,t.sq[3],0.7);
@@ -205,7 +209,7 @@ const cards = [
   ["projects-heading", heading, "100%"]
 ];
 let md = "";
-const pic = (name,alt,width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg?v=6"><img alt="${alt}" src="profile/cards/${name}-light.svg?v=6" width="${width}"></picture>`;
+const pic = (name,alt,width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg?v=7"><img alt="${alt}" src="profile/cards/${name}-light.svg?v=7" width="${width}"></picture>`;
 for (const [name,fn,width] of cards){
   for (const theme of ["light","dark"]) await writeFile(new URL(`./cards/${name}-${theme}.svg`, import.meta.url), await fn(theme));
   md += pic(name, name+" card", width) + "\n";
