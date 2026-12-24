@@ -15,7 +15,8 @@ const username = cfg.username;
 const to = new Date();
 const from = new Date(to.getTime() - 364 * 864e5);
 const query = `
-  query($login: String!, $from: DateTime!, $to: DateTime!) {
+  query($login: String!, $from: DateTime!, $to: DateTime!, $searchQuery: String!) {
+    search(query: $searchQuery, type: REPOSITORY, first: 1) { repositoryCount }
     user(login: $login) {
       followers { totalCount }
       repositories(first: 100, ownerAffiliations: OWNER) {
@@ -48,7 +49,7 @@ const res = await fetch("https://api.github.com/graphql", {
   },
   body: JSON.stringify({
     query,
-    variables: { login: username, from: from.toISOString(), to: to.toISOString() }
+    variables: { login: username, from: from.toISOString(), to: to.toISOString(), searchQuery: `user:${username}` }
   })
 });
 if (!res.ok) {
@@ -100,6 +101,21 @@ try {
   }
 } catch (err) {
   console.log(`REST public_repos lookup error (${err.message}); keeping GraphQL count ${repos}.`);
+}
+// Unauthenticated REST can still 403 on shared runner IPs (60/hr limit), and
+// it did on 2026-12-24. Authenticated GraphQL search counts the user's
+// public repos, and config.publicReposFloor (verified count, bump when repos
+// are added) is the last-resort floor so the card never regresses to the
+// token-visible 23.
+const searchCount = json.data.search?.repositoryCount;
+if (Number.isFinite(searchCount) && searchCount > repos) {
+  repos = searchCount;
+  reposSource = "GraphQL search repositoryCount";
+}
+const floor = cfg.publicReposFloor;
+if (Number.isFinite(floor) && floor > repos) {
+  repos = floor;
+  reposSource = "config publicReposFloor";
 }
 console.log(`Repos count ${repos} from ${reposSource}.`);
 
